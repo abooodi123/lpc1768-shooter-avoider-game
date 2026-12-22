@@ -1,10 +1,12 @@
 # Shooter vs Avoider: a Two-Player Game on the LPC1768
 
-A two-player game with physical controls. One player aims with a joystick and fires; the other dodges by moving a hand above a time-of-flight distance sensor. The LPC1768 microcontroller runs the whole game and a PC draws it.
+A two-player game with physical controls. One player aims a joystick and fires; the other dodges by moving a hand above a laser distance sensor. The microcontroller runs the whole game, and a PC only draws it.
 
-![Gameplay in auto-fire mode](docs/auto-fire.png)
+**Built with:** C++, Mbed OS, Python (pygame), NXP LPC1768, VL53L4CD time-of-flight sensor
 
-[Watch the demo video](docs/demo.mp4)
+![A round in auto-fire mode, ending when a bullet hits the avoider](docs/gameplay.gif)
+
+*The real game code and viewer, recorded on a PC with scripted players. [Watch the demo video](docs/demo.mp4) to see it played on the hardware.*
 
 ## How it plays
 
@@ -18,15 +20,19 @@ A two-player game with physical controls. One player aims with a joystick and fi
 
 ## How it works
 
-```
-joystick  -> ADC  --\
-buttons   -> GPIO ---> LPC1768: input, game rules, collisions -> USB serial -> PC: pygame viewer
-VL53L4CD  -> I2C  --/
+```mermaid
+flowchart LR
+    J[Joystick] -- ADC --> M
+    B[Buttons] -- GPIO --> M
+    T[Distance sensor] -- I2C --> M
+    M[LPC1768<br>rules and collisions] -- USB serial --> V[PC viewer<br>pygame]
 ```
 
 - **Firmware** ([`firmware/`](firmware)) is C++ on Mbed OS and updates the game about 20 times a second. The rules are in `game.cpp`, separate from the hardware code in `main.cpp`, so they can be tested on a PC.
 - **Smooth control.** Joystick readings pass through a low-pass filter and a dead zone, and the stick sets the shooter's speed instead of its position.
 - **Viewer** ([`viewer/`](viewer)) only draws what the board sends. It skips incomplete lines.
+
+### Serial protocol
 
 Every frame is one line of text at 115200 baud:
 
