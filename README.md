@@ -6,7 +6,7 @@ A two-player game with physical controls. One player aims a joystick and fires; 
 
 ![A round in auto-fire mode, ending when a bullet hits the avoider](docs/gameplay.gif)
 
-*The real game code and viewer, recorded on a PC with scripted players. [Watch the demo video](docs/demo.mp4) to see it played on the hardware.*
+*The real game code and viewer, recorded on a PC with scripted players. [Watch the demo video](docs/demo.mp4) to see an earlier version of the code played on the hardware.*
 
 ## How it plays
 
