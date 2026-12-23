@@ -76,7 +76,3 @@ To test the game rules on a PC:
 g++ -std=c++14 -Ifirmware tests/test_game.cpp firmware/game.cpp -o tests/test_game
 tests/test_game
 ```
-
-## Authors
-
-Built by Abdullah Ewidah and Kamal Alkatheri.
